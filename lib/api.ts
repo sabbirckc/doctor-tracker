@@ -1,4 +1,15 @@
 import type { ApiErrorDetail, AuthResponse, LoginPayload } from "@/types/auth";
+import type {
+  CreateDoctorPayload,
+  CreatePatientPayload,
+  Doctor,
+  DoctorDetailResponse,
+  DoctorFiltersResponse,
+  DoctorPatientsResponse,
+  DoctorsListParams,
+  DoctorsListResponse,
+  Patient,
+} from "@/types/doctor";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -13,6 +24,20 @@ export class ApiError extends Error {
     this.status = status;
     this.details = details;
   }
+}
+
+function buildQueryString(
+  params?: Record<string, string | number | undefined | null>
+) {
+  if (!params) return "";
+  const searchParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== null && value !== "") {
+      searchParams.set(key, String(value));
+    }
+  }
+  const qs = searchParams.toString();
+  return qs ? `?${qs}` : "";
 }
 
 export async function apiFetch<T>(
@@ -53,6 +78,45 @@ export const authApi = {
       method: "POST",
     }),
   getMe: () => apiFetch<AuthResponse>("/api/auth/me"),
+};
+
+export const doctorsApi = {
+  list: (params?: DoctorsListParams) =>
+    apiFetch<DoctorsListResponse>(
+      `/api/doctors${buildQueryString(params as Record<string, string | number | undefined>)}`
+    ),
+  getFilters: () => apiFetch<DoctorFiltersResponse>("/api/doctors/filters"),
+  getById: (id: string) => apiFetch<DoctorDetailResponse>(`/api/doctors/${id}`),
+  create: (payload: CreateDoctorPayload) =>
+    apiFetch<{ success: boolean; message: string; doctor: Doctor }>(
+      "/api/doctors",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
+  getPatients: (
+    doctorId: string,
+    params?: { search?: string; page?: number; limit?: number }
+  ) =>
+    apiFetch<DoctorPatientsResponse>(
+      `/api/doctors/${doctorId}/patients${buildQueryString(params)}`
+    ),
+  addPatient: (doctorId: string, payload: CreatePatientPayload) =>
+    apiFetch<{ success: boolean; message: string; patient: Patient }>(
+      `/api/doctors/${doctorId}/patients`,
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
+  deletePatient: (doctorId: string, patientId: string) =>
+    apiFetch<{ success: boolean; message: string }>(
+      `/api/doctors/${doctorId}/patients/${patientId}`,
+      {
+        method: "DELETE",
+      }
+    ),
 };
 
 export function checkServerHealth() {
