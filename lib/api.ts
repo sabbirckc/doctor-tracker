@@ -17,6 +17,7 @@ import type {
   PatientWithDoctor,
   UpdatePatientPayload,
 } from "@/types/patient";
+import type { DashboardStatsResponse } from "@/types/dashboard";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -144,6 +145,11 @@ export const patientsApi = {
     apiFetch<{ success: boolean; message: string }>(`/api/patients/${id}`, {
       method: "DELETE",
     }),
+};
+
+export const dashboardApi = {
+  getStats: (days = 30) =>
+    apiFetch<DashboardStatsResponse>(`/api/dashboard/stats?days=${days}`),
 };
 
 export function checkServerHealth() {
