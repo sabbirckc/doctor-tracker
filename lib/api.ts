@@ -10,6 +10,13 @@ import type {
   DoctorsListResponse,
   Patient,
 } from "@/types/doctor";
+import type {
+  PatientFiltersResponse,
+  PatientsListParams,
+  PatientsListResponse,
+  PatientWithDoctor,
+  UpdatePatientPayload,
+} from "@/types/patient";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -117,6 +124,26 @@ export const doctorsApi = {
         method: "DELETE",
       }
     ),
+};
+
+export const patientsApi = {
+  list: (params?: PatientsListParams) =>
+    apiFetch<PatientsListResponse>(
+      `/api/patients${buildQueryString(params as Record<string, string | number | undefined>)}`
+    ),
+  getFilters: () => apiFetch<PatientFiltersResponse>("/api/patients/filters"),
+  update: (id: string, payload: UpdatePatientPayload) =>
+    apiFetch<{ success: boolean; message: string; patient: PatientWithDoctor }>(
+      `/api/patients/${id}`,
+      {
+        method: "PATCH",
+        body: JSON.stringify(payload),
+      }
+    ),
+  delete: (id: string) =>
+    apiFetch<{ success: boolean; message: string }>(`/api/patients/${id}`, {
+      method: "DELETE",
+    }),
 };
 
 export function checkServerHealth() {
