@@ -19,6 +19,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import { toast } from "sonner";
 import { doctorsApi } from "@/lib/api";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { Patient } from "@/types/doctor";
@@ -97,6 +98,9 @@ export default function DoctorDetailPage() {
         queryKey: ["doctor-patients", doctorId],
       });
       queryClient.invalidateQueries({ queryKey: ["doctors"] });
+      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      toast.success("Patient removed from doctor's list");
       setPatientToDelete(null);
     },
   });

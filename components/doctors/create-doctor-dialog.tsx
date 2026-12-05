@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, Loader2, Plus } from "lucide-react";
+import { toast } from "sonner";
 import { ApiError, doctorsApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,8 @@ export function CreateDoctorDialog() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["doctors"] });
       queryClient.invalidateQueries({ queryKey: ["doctor-filters"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      toast.success("Doctor created successfully");
       setForm(INITIAL_FORM);
       setError(null);
       setOpen(false);

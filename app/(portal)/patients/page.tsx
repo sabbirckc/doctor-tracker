@@ -17,6 +17,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import { toast } from "sonner";
 import { patientsApi } from "@/lib/api";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { PatientWithDoctor } from "@/types/patient";
@@ -118,6 +119,8 @@ export default function PatientsPage() {
       queryClient.invalidateQueries({ queryKey: ["patient-filters"] });
       queryClient.invalidateQueries({ queryKey: ["doctors"] });
       queryClient.invalidateQueries({ queryKey: ["doctor-patients"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      toast.success("Patient deleted successfully");
       setPatientToDelete(null);
     },
   });

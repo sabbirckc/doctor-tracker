@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, Loader2, UserPlus } from "lucide-react";
+import { toast } from "sonner";
 import { ApiError, doctorsApi } from "@/lib/api";
 import type { CreatePatientPayload } from "@/types/doctor";
 import { Button } from "@/components/ui/button";
@@ -54,6 +55,10 @@ export function AddPatientDialog({
       queryClient.invalidateQueries({ queryKey: ["doctor", doctorId] });
       queryClient.invalidateQueries({ queryKey: ["doctor-patients", doctorId] });
       queryClient.invalidateQueries({ queryKey: ["doctors"] });
+      queryClient.invalidateQueries({ queryKey: ["patients"] });
+      queryClient.invalidateQueries({ queryKey: ["patient-filters"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      toast.success("Patient added successfully");
       setForm(INITIAL_FORM);
       setError(null);
       setOpen(false);

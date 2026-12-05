@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { ApiError, patientsApi } from "@/lib/api";
 import type {
   PatientDoctorSummary,
@@ -65,6 +66,8 @@ function EditPatientForm({
       queryClient.invalidateQueries({ queryKey: ["patient-filters"] });
       queryClient.invalidateQueries({ queryKey: ["doctors"] });
       queryClient.invalidateQueries({ queryKey: ["doctor-patients"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+      toast.success("Patient updated successfully");
       onClose();
     },
     onError: (err) => {
