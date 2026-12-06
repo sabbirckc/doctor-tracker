@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { authApi } from "@/lib/api";
 import type { AuthUser, LoginPayload } from "@/types/auth";
 
@@ -62,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (payload: LoginPayload) => {
       const res = await authApi.login(payload);
       setUser(res.user);
+      toast.success(`Welcome back, ${res.user.name}!`);
       router.replace("/dashboard");
     },
     [router]
@@ -70,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     try {
       await authApi.logout();
+      toast.success("Logged out successfully");
     } finally {
       setUser(null);
       router.replace("/login");

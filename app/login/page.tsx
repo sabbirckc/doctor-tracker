@@ -11,6 +11,7 @@ import {
   Mail,
   Stethoscope,
 } from "lucide-react";
+import { toast } from "sonner";
 import { useAuth } from "@/context/auth-context";
 import { ApiError } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -46,7 +47,9 @@ export default function LoginPage() {
     setError(null);
 
     if (!email.trim() || !password) {
-      setError("Please enter both email and password.");
+      const msg = "Please enter both email and password.";
+      setError(msg);
+      toast.error(msg);
       return;
     }
 
@@ -54,11 +57,12 @@ export default function LoginPage() {
     try {
       await login({ email: email.trim(), password });
     } catch (err) {
-      if (err instanceof ApiError) {
-        setError(err.message);
-      } else {
-        setError("Unable to reach the server. Please try again.");
-      }
+      const msg =
+        err instanceof ApiError
+          ? err.message
+          : "Unable to reach the server. Please try again.";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }

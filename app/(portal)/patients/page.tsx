@@ -123,6 +123,9 @@ export default function PatientsPage() {
       toast.success("Patient deleted successfully");
       setPatientToDelete(null);
     },
+    onError: () => {
+      toast.error("Failed to delete patient. Please try again.");
+    },
   });
 
   const hasActiveFilters =

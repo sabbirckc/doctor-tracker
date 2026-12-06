@@ -103,6 +103,9 @@ export default function DoctorDetailPage() {
       toast.success("Patient removed from doctor's list");
       setPatientToDelete(null);
     },
+    onError: () => {
+      toast.error("Failed to remove patient. Please try again.");
+    },
   });
 
   const doctor = doctorQuery.data?.doctor;
