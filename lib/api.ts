@@ -163,9 +163,3 @@ export const dashboardApi = {
   getStats: (days = 30) =>
     apiFetch<DashboardStatsResponse>(`/api/dashboard/stats?days=${days}`),
 };
-
-export function checkServerHealth() {
-  return apiFetch<{ success: boolean; message: string; database: string }>(
-    "/api/health"
-  );
-}

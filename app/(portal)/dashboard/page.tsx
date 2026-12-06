@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
@@ -14,11 +15,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import { dashboardApi } from "@/lib/api";
-import {
-  ConditionBreakdownChart,
-  DateStatsChart,
-  PatientsPerDoctorChart,
-} from "@/components/dashboard/dashboard-charts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +32,39 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+
+const DateStatsChart = dynamic(
+  () =>
+    import("@/components/dashboard/dashboard-charts").then(
+      (mod) => mod.DateStatsChart
+    ),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-80 w-full rounded-xl lg:col-span-2" />,
+  }
+);
+
+const PatientsPerDoctorChart = dynamic(
+  () =>
+    import("@/components/dashboard/dashboard-charts").then(
+      (mod) => mod.PatientsPerDoctorChart
+    ),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-80 w-full rounded-xl" />,
+  }
+);
+
+const ConditionBreakdownChart = dynamic(
+  () =>
+    import("@/components/dashboard/dashboard-charts").then(
+      (mod) => mod.ConditionBreakdownChart
+    ),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-80 w-full rounded-xl" />,
+  }
+);
 
 function formatDate(dateStr: string) {
   return new Intl.DateTimeFormat("en-US", {
