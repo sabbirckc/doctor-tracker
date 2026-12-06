@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
-const apiOrigin = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
-).replace(/\/$/, "");
+const apiOrigin = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+
+if (!apiOrigin) {
+  throw new Error("NEXT_PUBLIC_API_URL is missing in .env");
+}
 
 const nextConfig: NextConfig = {
   /* config options here */

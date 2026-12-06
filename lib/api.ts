@@ -19,8 +19,10 @@ import type {
 } from "@/types/patient";
 import type { DashboardStatsResponse } from "@/types/dashboard";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(
+  /\/$/,
+  ""
+);
 
 function getRequestBaseUrl() {
   // In the browser, use same-origin Next.js rewrites (/api/* -> Express)
@@ -28,7 +30,7 @@ function getRequestBaseUrl() {
   if (typeof window !== "undefined") {
     return "";
   }
-  return API_BASE_URL.replace(/\/$/, "");
+  return API_BASE_URL;
 }
 
 export class ApiError extends Error {
