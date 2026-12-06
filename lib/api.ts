@@ -22,6 +22,15 @@ import type { DashboardStatsResponse } from "@/types/dashboard";
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
+function getRequestBaseUrl() {
+  // In the browser, use same-origin Next.js rewrites (/api/* -> Express)
+  // so HttpOnly auth cookies stay first-party in both local dev and production.
+  if (typeof window !== "undefined") {
+    return "";
+  }
+  return API_BASE_URL.replace(/\/$/, "");
+}
+
 export class ApiError extends Error {
   status: number;
   details?: ApiErrorDetail[];
@@ -52,7 +61,8 @@ export async function apiFetch<T>(
   path: string,
   options?: RequestInit
 ): Promise<T> {
-  const url = `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const url = `${getRequestBaseUrl()}${normalizedPath}`;
   const response = await fetch(url, {
     ...options,
     credentials: "include",

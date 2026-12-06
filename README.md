@@ -20,7 +20,7 @@ npm install
 ```
 
 ### 2. Configure Environment Variables
-Create a `.env` file in the project root with:
+Copy `.env.example` to `.env` in the project root:
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
