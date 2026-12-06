@@ -77,17 +77,23 @@ flowchart LR
 
 ## Visual Evidence
 
-> Replace the placeholders below with your screenshots after running the app locally or on your deployed URL.
-
 ### Desktop Views
-- **Login Page:** `![Login Desktop](./public/screenshots/login-desktop.png)`
-- **Admin Dashboard & Charts:** `![Dashboard Desktop](./public/screenshots/dashboard-desktop.png)`
-- **Doctors Directory & Filters:** `![Doctors Desktop](./public/screenshots/doctors-desktop.png)`
-- **Patients Management:** `![Patients Desktop](./public/screenshots/patients-desktop.png)`
+
+#### Admin Sign In
+![Login Desktop](./public/screenshots/login-desktop.png)
+
+#### Admin Dashboard & Data Visualization
+![Dashboard Desktop](./public/screenshots/dashboard-desktop.png)
 
 ### Mobile Views
-- **Mobile Navigation Drawer & Dashboard:** `![Dashboard Mobile](./public/screenshots/dashboard-mobile.png)`
-- **Doctors / Patients Table (Responsive):** `![Doctors Mobile](./public/screenshots/doctors-mobile.png)`
+
+| Mobile View 1 | Mobile View 2 |
+| :---: | :---: |
+| ![Mobile View 1](./public/screenshots/mobile-1.jpeg) | ![Mobile View 2](./public/screenshots/mobile-2.jpeg) |
+
+| Mobile View 3 | Mobile View 4 |
+| :---: | :---: |
+| ![Mobile View 3](./public/screenshots/mobile-3.jpeg) | ![Mobile View 4](./public/screenshots/mobile-4.jpeg) |
 
 ---
 
